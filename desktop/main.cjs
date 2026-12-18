@@ -14,7 +14,7 @@ function createWindow() {
     titleBarStyle: 'hidden',
     titleBarOverlay: overlay(),
     autoHideMenuBar: true,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#0b0b0d',
     show: false,
     webPreferences: {
       contextIsolation: true,

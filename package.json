@@ -1,7 +1,7 @@
 {
   "name": "lumamusic",
-  "version": "0.1.0",
-  "description": "A desktop music player prototype",
+  "version": "0.2.0",
+  "description": "Luma Music for Windows and web, based on YesPlayMusic",
   "main": "desktop/main.cjs",
   "scripts": {
     "dev": "vite",
@@ -9,13 +9,15 @@
     "start": "npm run build && electron .",
     "package:win": "npm run build && electron-packager . LumaMusic --platform=win32 --arch=x64 --out=release --overwrite --ignore=\"^/(src|offline|release|test-results|playwright|tests|node_modules|index.html|vite.config.js|package-lock.json|docs)\" --no-prune --asar --icon=desktop/luma.ico",
     "offline": "vite build --mode offline",
-    "test": "playwright test"
+    "test": "playwright test",
+    "test:offline": "npm run offline && node tests/offline.mjs"
   },
   "type": "module",
   "dependencies": {
-    "@lucide/vue": "^1.94.0",
     "idb-keyval": "^6.3.0",
-    "vue": "^3.5.47"
+    "music-metadata": "^11.16.1",
+    "vue": "^3.5.47",
+    "vue-router": "^4.6.5"
   },
   "devDependencies": {
     "@electron/packager": "^20.3.1",
@@ -23,9 +25,11 @@
     "@vitejs/plugin-vue": "^6.1.2",
     "electron": "^42.11.18",
     "prettier": "^3.10.3",
+    "sass": "^1.109.0",
     "vite": "^8.4.4",
     "vite-plugin-singlefile": "^2.3.4"
   },
   "productName": "Luma Music",
-  "private": true
+  "private": true,
+  "license": "GPL-3.0-only"
 }

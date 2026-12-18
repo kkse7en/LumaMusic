@@ -1,17 +1,30 @@
 <script setup>
-import { Music2 } from '@lucide/vue';
-defineProps({ art: Number });
+import { computed } from 'vue';
+const props = defineProps({ art: [Number, String] });
+const style = computed(() => {
+  const id = props.art;
+  if (typeof id === 'string' && id.startsWith('blob:'))
+    return {
+      backgroundImage: 'url("' + id + '")',
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    };
+  if (!(id >= 0)) return {};
+  return {
+    backgroundPosition:
+      (id % 3) * 50 + '% ' + Math.floor((id % 9) / 3) * 50 + '%',
+  };
+});
 </script>
 <template>
   <span
     class="art"
-    :class="{ blank: !(art >= 0) }"
-    :style="
-      art >= 0
-        ? { '--x': (art % 3) * 50 + '%', '--y': Math.floor(art / 3) * 50 + '%' }
-        : {}
-    "
+    :class="art >= 0 ? 'album-art-' + Math.floor(art / 9) : null"
+    :style="style"
   >
-    <Music2 v-if="!(art >= 0)" :size="19" />
+    <svg-icon
+      v-if="!style.backgroundImage && !style.backgroundPosition"
+      icon-class="music"
+    />
   </span>
 </template>
