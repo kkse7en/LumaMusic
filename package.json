@@ -1,0 +1,31 @@
+{
+  "name": "lumamusic",
+  "version": "0.1.0",
+  "description": "A desktop music player prototype",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "npm run build && electron .",
+    "package:win": "npm run build && electron-packager . LumaMusic --platform=win32 --arch=x64 --out=release --overwrite --ignore=\"^/(src|offline|release|test-results|playwright|tests|node_modules|index.html|vite.config.js|package-lock.json|docs)\" --no-prune --asar --icon=desktop/luma.ico",
+    "offline": "vite build --mode offline",
+    "test": "playwright test"
+  },
+  "type": "module",
+  "dependencies": {
+    "@lucide/vue": "^1.94.0",
+    "idb-keyval": "^6.3.0",
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@playwright/test": "^1.66.1",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "electron": "^42.11.18",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.4",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "productName": "Luma Music",
+  "private": true
+}
